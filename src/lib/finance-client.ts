@@ -63,6 +63,7 @@ export type SystemSettings = {
   appName?: string;
   primaryColor?: string;
   accentColor?: string;
+  backgroundColor?: string;
   logoUrl?: string;
   borderRadius?: '4px' | '10px' | '16px' | string;
   sidebarTheme?: 'light' | 'dark' | 'brand' | string;
@@ -100,6 +101,7 @@ export const DEFAULT_SETTINGS: SystemSettings = {
   appName: 'Ikimina App',
   primaryColor: '#2563eb',
   accentColor: '#16a34a',
+  backgroundColor: '#ffffff',
   logoUrl: '',
   borderRadius: '10px',
   sidebarTheme: 'light',
@@ -389,6 +391,7 @@ export async function updateFinancialSettingsAction(data: {
   appName?: string,
   primaryColor?: string,
   accentColor?: string,
+  backgroundColor?: string,
   logoUrl?: string,
   borderRadius?: string,
   sidebarTheme?: string,

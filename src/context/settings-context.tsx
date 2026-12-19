@@ -117,6 +117,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     if (accentHsl) {
       root.style.setProperty('--accent-brand', accentHsl);
     }
+    const bgHsl = hexToHslString(settings.backgroundColor || '#ffffff');
+    if (bgHsl) {
+      root.style.setProperty('--background', bgHsl);
+    }
     root.style.setProperty('--radius', settings.borderRadius || '10px');
     root.setAttribute('data-sidebar-theme', settings.sidebarTheme || 'light');
 
@@ -126,7 +130,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       institutional: 'Georgia, "Times New Roman", Cambria, ui-serif, serif',
     };
     document.body.style.fontFamily = fontMap[settings.fontFamily || 'sans'] || fontMap.sans;
-  }, [settings.primaryColor, settings.accentColor, settings.borderRadius, settings.sidebarTheme, settings.fontFamily]);
+  }, [settings.primaryColor, settings.accentColor, settings.backgroundColor, settings.borderRadius, settings.sidebarTheme, settings.fontFamily]);
 
   return (
     <SettingsContext.Provider value={{ settings, loading, refreshSettings: fetchSettings }}>

@@ -97,6 +97,7 @@ export default function AdminSettingsPage() {
   const [appName, setAppName] = useState<string>('Ikimina App');
   const [primaryColor, setPrimaryColor] = useState<string>('#2563eb');
   const [accentColor, setAccentColor] = useState<string>('#16a34a');
+  const [backgroundColor, setBackgroundColor] = useState<string>('#ffffff');
   const [logoUrl, setLogoUrl] = useState<string>('');
   const [borderRadius, setBorderRadius] = useState<string>('10px');
   const [sidebarTheme, setSidebarTheme] = useState<string>('light');
@@ -240,6 +241,7 @@ export default function AdminSettingsPage() {
       if (settings.appName !== undefined) setAppName(settings.appName);
       if (settings.primaryColor) setPrimaryColor(settings.primaryColor);
       if (settings.accentColor) setAccentColor(settings.accentColor);
+      if (settings.backgroundColor) setBackgroundColor(settings.backgroundColor);
       if (settings.logoUrl !== undefined) setLogoUrl(settings.logoUrl);
       if (settings.borderRadius) setBorderRadius(settings.borderRadius);
       if (settings.sidebarTheme) setSidebarTheme(settings.sidebarTheme);
@@ -514,6 +516,7 @@ export default function AdminSettingsPage() {
     const appNameVal = (formData.get('appName') as string)?.trim() || appName || 'Ikimina App';
     const primaryColorVal = (formData.get('primaryColor') as string)?.trim() || primaryColor || '#2563eb';
     const accentColorVal = (formData.get('accentColor') as string)?.trim() || accentColor || '#16a34a';
+    const backgroundColorVal = (formData.get('backgroundColor') as string)?.trim() || backgroundColor || '#ffffff';
     const logoUrlVal = (formData.get('logoUrl') as string)?.trim() ?? logoUrl;
     const aboutUsVal = (formData.get('aboutUs') as string)?.trim() ?? aboutUs;
     const termsOfServiceVal = (formData.get('termsOfService') as string)?.trim() ?? termsOfService;
@@ -539,6 +542,7 @@ export default function AdminSettingsPage() {
         appName: appNameVal,
         primaryColor: primaryColorVal,
         accentColor: accentColorVal,
+        backgroundColor: backgroundColorVal,
         logoUrl: logoUrlVal,
         borderRadius,
         sidebarTheme,
@@ -1386,13 +1390,14 @@ export default function AdminSettingsPage() {
                       onClick={() => {
                         setPrimaryColor('#2563eb');
                         setAccentColor('#16a34a');
+                        setBackgroundColor('#ffffff');
                       }}
                       className="h-7 px-2.5 text-[11px] font-bold text-muted-foreground hover:text-foreground"
                     >
                       <RotateCcw className="h-3 w-3 mr-1" /> Reset Defaults
                     </Button>
                   </div>
-                  <div className="grid gap-6 md:grid-cols-2">
+                  <div className="grid gap-6 md:grid-cols-3">
                     <div className="space-y-2">
                       <Label htmlFor="primaryColor" className="text-xs font-bold">Primary Color (Replaces Blue)</Label>
                       <div className="flex items-center gap-2">
@@ -1440,6 +1445,31 @@ export default function AdminSettingsPage() {
                       </div>
                       <p className="text-[10px] text-muted-foreground">
                         Applies to approval actions, positive badges, and success highlights.
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="backgroundColor" className="text-xs font-bold">App Background Color</Label>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="color"
+                          value={backgroundColor}
+                          onChange={(e) => setBackgroundColor(e.target.value)}
+                          className="h-11 w-14 rounded-[10px] border border-border bg-muted p-1 cursor-pointer shrink-0"
+                          aria-label="Background color picker"
+                        />
+                        <Input
+                          id="backgroundColor"
+                          name="backgroundColor"
+                          value={backgroundColor}
+                          onChange={(e) => setBackgroundColor(e.target.value)}
+                          placeholder="#ffffff"
+                          maxLength={7}
+                          className="h-11 rounded-[10px] bg-muted border-none font-mono font-bold uppercase"
+                        />
+                      </div>
+                      <p className="text-[10px] text-muted-foreground">
+                        Sets the global page background across member and admin portals.
                       </p>
                     </div>
                   </div>
