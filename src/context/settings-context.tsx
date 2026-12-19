@@ -117,10 +117,12 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     if (accentHsl) {
       root.style.setProperty('--accent-brand', accentHsl);
     }
-    const bgHsl = hexToHslString(settings.backgroundColor || '#ffffff');
+    const bgHex = settings.backgroundColor || '#ffffff';
+    const bgHsl = hexToHslString(bgHex);
     if (bgHsl) {
       root.style.setProperty('--background', bgHsl);
     }
+    document.body.style.backgroundColor = bgHex;
     root.style.setProperty('--radius', settings.borderRadius || '10px');
     root.setAttribute('data-sidebar-theme', settings.sidebarTheme || 'light');
 
