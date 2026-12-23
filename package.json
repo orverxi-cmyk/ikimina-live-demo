@@ -12,6 +12,7 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "set-admin": "node scripts/set-admin.js",
+    "wipe-demo": "node scripts/wipe-demo-users.js",
     "deploy": "firebase deploy",
     "deploy:functions": "echo 'Checking auth...' && firebase login && firebase deploy --only functions"
   },

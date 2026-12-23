@@ -68,6 +68,7 @@ export type SystemSettings = {
   borderRadius?: '4px' | '10px' | '16px' | string;
   sidebarTheme?: 'light' | 'dark' | 'brand' | string;
   fontFamily?: 'sans' | 'geometric' | 'institutional' | string;
+  showDemoLogins?: boolean;
   aboutUs?: string;
   termsOfService?: string;
   privacyPolicy?: string;
@@ -106,6 +107,7 @@ export const DEFAULT_SETTINGS: SystemSettings = {
   borderRadius: '10px',
   sidebarTheme: 'light',
   fontFamily: 'sans',
+  showDemoLogins: true,
   aboutUs: '',
   termsOfService: '',
   privacyPolicy: '',
@@ -396,6 +398,7 @@ export async function updateFinancialSettingsAction(data: {
   borderRadius?: string,
   sidebarTheme?: string,
   fontFamily?: string,
+  showDemoLogins?: boolean,
   aboutUs?: string,
   termsOfService?: string,
   privacyPolicy?: string,

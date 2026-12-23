@@ -102,6 +102,7 @@ export default function AdminSettingsPage() {
   const [borderRadius, setBorderRadius] = useState<string>('10px');
   const [sidebarTheme, setSidebarTheme] = useState<string>('light');
   const [fontFamily, setFontFamily] = useState<string>('sans');
+  const [showDemoLogins, setShowDemoLogins] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<string>('financials');
   const [aboutUs, setAboutUs] = useState<string>('');
   const [termsOfService, setTermsOfService] = useState<string>('');
@@ -246,6 +247,7 @@ export default function AdminSettingsPage() {
       if (settings.borderRadius) setBorderRadius(settings.borderRadius);
       if (settings.sidebarTheme) setSidebarTheme(settings.sidebarTheme);
       if (settings.fontFamily) setFontFamily(settings.fontFamily);
+      if (settings.showDemoLogins !== undefined) setShowDemoLogins(Boolean(settings.showDemoLogins));
       const effectiveName = settings.appName?.trim() || DEFAULT_APP_NAME;
       setAboutUs(settings.aboutUs?.trim() || getDefaultAbout(effectiveName));
       setTermsOfService(settings.termsOfService?.trim() || getDefaultTerms(effectiveName));
@@ -302,7 +304,7 @@ export default function AdminSettingsPage() {
           setBkHasPrivateKey(res.hasPrivateKey);
           setBkHasClientSecret(res.hasClientSecret);
         })
-        .catch(() => {});
+        .catch(() => { });
     }
   }, [isAdmin, isSuperAdmin]);
 
@@ -547,6 +549,7 @@ export default function AdminSettingsPage() {
         borderRadius,
         sidebarTheme,
         fontFamily,
+        showDemoLogins,
         aboutUs: aboutUsVal,
         termsOfService: termsOfServiceVal,
         privacyPolicy: privacyPolicyVal,
@@ -1176,7 +1179,8 @@ export default function AdminSettingsPage() {
                     </div>
                   </div>
                 </div>
-
+
+
 
                 <div className="pt-3 border-t border-primary/10 space-y-2">
                   <div className="text-[11px] font-semibold text-primary uppercase tracking-wider">
@@ -1194,7 +1198,8 @@ export default function AdminSettingsPage() {
                     </div>
                   </div>
                 </div>
-
+
+
 
                 <div className="pt-2">
                   <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -1406,6 +1411,25 @@ export default function AdminSettingsPage() {
                         </SelectContent>
                       </Select>
                     </div>
+                  </div>
+
+                  {/* Demo Login Widget Visibility */}
+                  <div className="flex items-center justify-between p-4 rounded-xl bg-muted/50 border border-border">
+                    <div className="space-y-0.5 pr-4">
+                      <Label htmlFor="showDemoLogins" className="text-xs font-bold cursor-pointer">
+                        Show Demo Test Accounts on Login Page
+                      </Label>
+                      <p className="text-[10px] text-muted-foreground">
+                        Displays one-click Regular Member and Regular Admin demo credentials on the /login screen. Disable before handing over to a live organization.
+                      </p>
+                    </div>
+                    <input
+                      id="showDemoLogins"
+                      type="checkbox"
+                      checked={showDemoLogins}
+                      onChange={(e) => setShowDemoLogins(e.target.checked)}
+                      className="h-5 w-5 rounded border-border text-primary focus:ring-primary cursor-pointer shrink-0"
+                    />
                   </div>
                 </div>
 
@@ -1697,7 +1721,8 @@ export default function AdminSettingsPage() {
                     </div>
                   </div>
                 </div>
-
+
+
 
                 <div className="grid gap-4 sm:grid-cols-2 pt-1">
                   <div className="space-y-1.5">
