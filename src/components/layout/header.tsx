@@ -129,6 +129,7 @@ export function Header() {
 
   const handleLogout = async () => {
     await signOut(getAuth());
+    window.location.href = '/login';
   };
 
   // Define top-level routes that don't need a back button on mobile

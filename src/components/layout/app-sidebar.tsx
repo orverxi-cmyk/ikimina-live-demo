@@ -346,7 +346,7 @@ export function AppSidebar() {
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem 
-                      onClick={() => signOut(getAuth())} 
+                      onClick={async () => { await signOut(getAuth()); window.location.href = '/login'; }} 
                       className="cursor-pointer flex items-center gap-2 text-xs font-semibold text-muted-foreground py-2"
                     >
                       <LogOut className="h-4 w-4" />
@@ -359,7 +359,7 @@ export function AppSidebar() {
               {/* Bottom-left Logout Button */}
               <Button
                 variant="ghost"
-                onClick={() => signOut(getAuth())}
+                onClick={async () => { await signOut(getAuth()); window.location.href = '/login'; }}
                 className="w-full mt-2.5 justify-start text-xs font-bold text-destructive hover:bg-destructive/10 hover:text-destructive rounded-lg gap-2 h-9 px-2 transition-colors"
               >
                 <LogOut className="h-4 w-4" />

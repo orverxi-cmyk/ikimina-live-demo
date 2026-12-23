@@ -118,6 +118,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   const handleLogout = async () => {
     await signOut(auth);
+    window.location.href = '/login';
   };
 
   const handleAdminLogin = async (e: React.FormEvent) => {
