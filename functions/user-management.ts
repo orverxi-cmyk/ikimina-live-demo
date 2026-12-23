@@ -1635,3 +1635,60 @@ export const changeSuperAdminEmail = onCall({ cors: true }, async (request) => {
 
     return { success: true, email: normalizedEmail };
 });
+
+
+/**
+ * Super Admin Action: Wipes demo accounts (demo.admin@ikimina.rw, demo.member@ikimina.rw)
+ * from Firebase Auth and Firestore, and hides the demo login widget.
+ */
+export const wipeDemoUsers = onCall({ cors: true }, async (request) => {
+    if (!request.auth) throw new HttpsError('unauthenticated', 'Authentication required.');
+
+    const db = admin.firestore();
+    const callerSnap = await db.collection('users').doc(request.auth.uid).get();
+    const callerData = callerSnap.data();
+    const isSuperAdmin = callerData?.isSuperAdmin === true || callerData?.role === 'admin';
+    if (!isSuperAdmin) {
+        throw new HttpsError('permission-denied', 'Only Super Administrators can purge demo accounts.');
+    }
+
+    const demoEmails = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw'];
+    let deletedAuthCount = 0;
+    let deletedFirestoreCount = 0;
+
+    for (const email of demoEmails) {
+        try {
+            const userRecord = await admin.auth().getUserByEmail(email);
+            await admin.auth().deleteUser(userRecord.uid);
+            deletedAuthCount++;
+        } catch (err: any) {
+            if (err.code !== 'auth/user-not-found') {
+                console.error(`Failed to delete Auth user ${email}:`, err);
+            }
+        }
+
+        const snap = await db.collection('users').where('email', '==', email).get();
+        if (!snap.empty) {
+            const batch = db.batch();
+            snap.docs.forEach((d) => batch.delete(d.ref));
+            await batch.commit();
+            deletedFirestoreCount += snap.size;
+        }
+    }
+
+    await db.collection('settings').doc('financials').set({
+        showDemoLogins: false,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedBy: request.auth.uid,
+    }, { merge: true });
+
+    await db.collection('audit_logs').add({
+        adminId: request.auth.uid,
+        action: 'WIPE_DEMO_USERS',
+        justification: 'Purged demo accounts and disabled demo login widget for owner handover',
+        details: { demoEmails, deletedAuthCount, deletedFirestoreCount },
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+    });
+
+    return { success: true, deletedAuthCount, deletedFirestoreCount };
+});

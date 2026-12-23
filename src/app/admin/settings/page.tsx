@@ -61,6 +61,7 @@ import {
   getBankSettingsAction,
   updateBankSettingsAction,
   testBankConnectionAction,
+  wipeDemoUsersAction,
 } from '@/lib/finance-client';
 import { getAuth, signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -1413,23 +1414,53 @@ export default function AdminSettingsPage() {
                     </div>
                   </div>
 
-                  {/* Demo Login Widget Visibility */}
-                  <div className="flex items-center justify-between p-4 rounded-xl bg-muted/50 border border-border">
-                    <div className="space-y-0.5 pr-4">
-                      <Label htmlFor="showDemoLogins" className="text-xs font-bold cursor-pointer">
-                        Show Demo Test Accounts on Login Page
-                      </Label>
-                      <p className="text-[10px] text-muted-foreground">
-                        Displays one-click Regular Member and Regular Admin demo credentials on the /login screen. Disable before handing over to a live organization.
-                      </p>
+                  {/* Demo Login Widget Visibility & Purge */}
+                  <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="space-y-0.5 pr-4">
+                        <Label htmlFor="showDemoLogins" className="text-xs font-bold cursor-pointer">
+                          Show Demo Test Accounts on Login Page
+                        </Label>
+                        <p className="text-[10px] text-muted-foreground">
+                          Displays one-click Regular Member and Regular Admin demo credentials on the /login screen. Disable before handing over to a live organization.
+                        </p>
+                      </div>
+                      <input
+                        id="showDemoLogins"
+                        type="checkbox"
+                        checked={showDemoLogins}
+                        onChange={(e) => setShowDemoLogins(e.target.checked)}
+                        className="h-5 w-5 rounded border-border text-primary focus:ring-primary cursor-pointer shrink-0"
+                      />
                     </div>
-                    <input
-                      id="showDemoLogins"
-                      type="checkbox"
-                      checked={showDemoLogins}
-                      onChange={(e) => setShowDemoLogins(e.target.checked)}
-                      className="h-5 w-5 rounded border-border text-primary focus:ring-primary cursor-pointer shrink-0"
-                    />
+                    {isSuperAdmin && (
+                      <div className="pt-2 border-t border-border/60 flex items-center justify-between gap-3">
+                        <p className="text-[10px] text-muted-foreground">
+                          Ready to hand over? Permanently delete demo accounts (`demo.admin@ikimina.rw`, `demo.member@ikimina.rw`) and hide the widget.
+                        </p>
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="sm"
+                          onClick={async () => {
+                            try {
+                              const res = await wipeDemoUsersAction();
+                              setShowDemoLogins(false);
+                              await refreshSettings();
+                              toast({
+                                title: 'Demo Accounts Purged',
+                                description: `Removed ${res.deletedAuthCount} Auth account(s) and ${res.deletedFirestoreCount} profile(s), and hid the demo widget.`,
+                              });
+                            } catch (err: any) {
+                              toast({ variant: 'destructive', title: 'Purge Failed', description: err.message });
+                            }
+                          }}
+                          className="h-8 px-3 rounded-lg text-xs font-bold shrink-0"
+                        >
+                          <Trash2 className="h-3.5 w-3.5 mr-1.5" /> Purge Demo Accounts
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </div>
 

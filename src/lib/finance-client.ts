@@ -1626,3 +1626,15 @@ export async function testBankConnectionAction() {
     throw formatFinanceActionError(error, 'Failed to test Bank of Kigali API connection.');
   }
 }
+
+
+export async function wipeDemoUsersAction() {
+  const functions = getFinanceFunctions();
+  const fn = httpsCallable(functions, 'wipeDemoUsers');
+  try {
+    const result = await fn({});
+    return result.data as { success: boolean; deletedAuthCount: number; deletedFirestoreCount: number };
+  } catch (error: any) {
+    throw formatFinanceActionError(error, 'Failed to purge demo accounts.');
+  }
+}
