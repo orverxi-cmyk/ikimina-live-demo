@@ -500,7 +500,7 @@ export default function MembersPage() {
               </DropdownMenuContent>
             </DropdownMenu>
           )}
-          {canInitiateMembers && (
+          {(isAdmin || canInitiateMembers) && (
              <Button variant="outline" onClick={() => setIsBulkDialogOpen(true)} className="rounded-xl border-primary/20 text-primary font-bold text-[12px] h-10 flex-1 sm:flex-none">
                <Upload className="mr-2 h-4 w-4" /> Bulk Enrollment
              </Button>
