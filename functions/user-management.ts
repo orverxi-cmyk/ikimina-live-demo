@@ -614,7 +614,7 @@ export const deleteMember = onCall({ cors: true }, async (request) => {
 
     const db = admin.firestore();
     const callerEmail = (request.auth.token.email || '').toLowerCase().trim();
-    if (callerEmail === 'demo.admin@ikimina.rw' || callerEmail === 'demo.member@ikimina.rw') {
+    if (['demo.admin@ikimina.rw', 'demo.member@ikimina.rw', 'demo.accountant@ikimina.rw', 'demo.reviewer@ikimina.rw'].includes(callerEmail)) {
         throw new HttpsError('permission-denied', 'Demo accounts do not have permission to delete user accounts.');
     }
 
@@ -1011,7 +1011,7 @@ export const approveAccountDeletion = onCall({ cors: true }, async (request) => 
 
     const db = admin.firestore();
     const callerEmail = (request.auth.token.email || '').toLowerCase().trim();
-    if (callerEmail === 'demo.admin@ikimina.rw' || callerEmail === 'demo.member@ikimina.rw') {
+    if (['demo.admin@ikimina.rw', 'demo.member@ikimina.rw', 'demo.accountant@ikimina.rw', 'demo.reviewer@ikimina.rw'].includes(callerEmail)) {
         throw new HttpsError('permission-denied', 'Demo accounts do not have permission to approve account deletions.');
     }
 
@@ -1652,7 +1652,7 @@ export const wipeDemoUsers = onCall({ cors: true }, async (request) => {
         throw new HttpsError('permission-denied', 'Only Super Administrators can purge demo accounts.');
     }
 
-    const demoEmails = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw'];
+    const demoEmails = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw', 'demo.accountant@ikimina.rw', 'demo.reviewer@ikimina.rw'];
     let deletedAuthCount = 0;
     let deletedFirestoreCount = 0;
 

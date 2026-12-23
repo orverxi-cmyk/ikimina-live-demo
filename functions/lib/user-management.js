@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.changeSuperAdminEmail = exports.reviewMember = exports.adminDeactivateMember = exports.adminActivateMember = exports.registerMemberSelf = exports.setMemberInitialPassword = exports.checkMemberEmailStatus = exports.rejectAccountDeletion = exports.approveAccountDeletion = exports.cancelAccountDeletionRequest = exports.requestAccountDeletion = exports.activateMemberAccount = exports.updateMemberProfile = exports.deleteMember = exports.updateUserRole = exports.approveBulkMembers = exports.reviewBulkMembers = exports.initiateBulkMembers = exports.bulkRegisterMembers = exports.registerMember = void 0;
+exports.wipeDemoUsers = exports.changeSuperAdminEmail = exports.reviewMember = exports.adminDeactivateMember = exports.adminActivateMember = exports.registerMemberSelf = exports.setMemberInitialPassword = exports.checkMemberEmailStatus = exports.rejectAccountDeletion = exports.approveAccountDeletion = exports.cancelAccountDeletionRequest = exports.requestAccountDeletion = exports.activateMemberAccount = exports.updateMemberProfile = exports.deleteMember = exports.updateUserRole = exports.approveBulkMembers = exports.reviewBulkMembers = exports.initiateBulkMembers = exports.bulkRegisterMembers = exports.registerMember = void 0;
 const https_1 = require("firebase-functions/v2/https");
 const admin = __importStar(require("firebase-admin"));
 const email_service_1 = require("./email-service");
@@ -1504,5 +1504,55 @@ exports.changeSuperAdminEmail = (0, https_1.onCall)({ cors: true }, async (reque
         timestamp: admin.firestore.FieldValue.serverTimestamp(),
     });
     return { success: true, email: normalizedEmail };
+});
+/**
+ * Super Admin Action: Wipes demo accounts (demo.admin@ikimina.rw, demo.member@ikimina.rw)
+ * from Firebase Auth and Firestore, and hides the demo login widget.
+ */
+exports.wipeDemoUsers = (0, https_1.onCall)({ cors: true }, async (request) => {
+    if (!request.auth)
+        throw new https_1.HttpsError('unauthenticated', 'Authentication required.');
+    const db = admin.firestore();
+    const callerSnap = await db.collection('users').doc(request.auth.uid).get();
+    const callerData = callerSnap.data();
+    const isSuperAdmin = (callerData === null || callerData === void 0 ? void 0 : callerData.isSuperAdmin) === true || (callerData === null || callerData === void 0 ? void 0 : callerData.role) === 'admin';
+    if (!isSuperAdmin) {
+        throw new https_1.HttpsError('permission-denied', 'Only Super Administrators can purge demo accounts.');
+    }
+    const demoEmails = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw'];
+    let deletedAuthCount = 0;
+    let deletedFirestoreCount = 0;
+    for (const email of demoEmails) {
+        try {
+            const userRecord = await admin.auth().getUserByEmail(email);
+            await admin.auth().deleteUser(userRecord.uid);
+            deletedAuthCount++;
+        }
+        catch (err) {
+            if (err.code !== 'auth/user-not-found') {
+                console.error(`Failed to delete Auth user ${email}:`, err);
+            }
+        }
+        const snap = await db.collection('users').where('email', '==', email).get();
+        if (!snap.empty) {
+            const batch = db.batch();
+            snap.docs.forEach((d) => batch.delete(d.ref));
+            await batch.commit();
+            deletedFirestoreCount += snap.size;
+        }
+    }
+    await db.collection('settings').doc('financials').set({
+        showDemoLogins: false,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedBy: request.auth.uid,
+    }, { merge: true });
+    await db.collection('audit_logs').add({
+        adminId: request.auth.uid,
+        action: 'WIPE_DEMO_USERS',
+        justification: 'Purged demo accounts and disabled demo login widget for owner handover',
+        details: { demoEmails, deletedAuthCount, deletedFirestoreCount },
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    return { success: true, deletedAuthCount, deletedFirestoreCount };
 });
 //# sourceMappingURL=user-management.js.map

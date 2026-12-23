@@ -24,7 +24,7 @@ if (fs.existsSync(serviceAccountPath)) {
   admin.initializeApp();
 }
 
-const DEMO_EMAILS = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw'];
+const DEMO_EMAILS = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw', 'demo.accountant@ikimina.rw', 'demo.reviewer@ikimina.rw'];
 
 async function wipeDemoUsers() {
   const db = admin.firestore();

@@ -403,6 +403,48 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => {
+                      setEmail('demo.accountant@ikimina.rw');
+                      setPassword('DemoAccountant123!');
+                      setStep('password');
+                    }}
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 shrink-0">
+                        <KeyRound className="h-3.5 w-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-foreground">Senior Accountant</p>
+                        <p className="text-[11px] text-muted-foreground font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
+                      </div>
+                    </div>
+                    <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEmail('demo.reviewer@ikimina.rw');
+                      setPassword('DemoReviewer123!');
+                      setStep('password');
+                    }}
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 shrink-0">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-foreground">Compliance Reviewer</p>
+                        <p className="text-[11px] text-muted-foreground font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
+                      </div>
+                    </div>
+                    <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
                       setEmail('demo.admin@ikimina.rw');
                       setPassword('DemoAdmin123!');
                       setStep('password');
@@ -420,6 +462,16 @@ export default function LoginPage() {
                     </div>
                     <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
                   </button>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-primary/5 border border-primary/15 text-[11px] text-muted-foreground space-y-1">
+                  <p className="font-bold text-foreground text-[11px]">How to Test the Complete Workflow:</p>
+                  <ol className="list-decimal list-inside space-y-0.5 leading-relaxed">
+                    <li><strong>Member</strong> submits savings or requests a loan.</li>
+                    <li><strong>Senior Accountant</strong> performs initial review/endorsement.</li>
+                    <li><strong>Compliance Reviewer</strong> completes second-tier review.</li>
+                    <li><strong>Admin</strong> gives final approval &amp; configures system settings.</li>
+                  </ol>
                 </div>
               </div>
             )}
