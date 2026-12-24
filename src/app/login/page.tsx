@@ -68,6 +68,7 @@ export default function LoginPage() {
   const [phone, setPhone] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showDemoPanel, setShowDemoPanel] = useState(false);
   
   const [step, setStep] = useState<'email' | 'password' | 'set-password' | 'register' | 'pending-activation'>('email');
   const [isLoading, setIsLoading] = useState(false);
@@ -374,105 +375,120 @@ export default function LoginPage() {
             </form>
 
             {appSettings.showDemoLogins !== false && (
-              <div className="pt-3 border-t border-border/60 space-y-2.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground text-center">
-                  Demo Test Accounts
-                </p>
-                <div className="grid grid-cols-1 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail('demo.member@ikimina.rw');
-                      setPassword('DemoMember123!');
-                      setStep('password');
-                    }}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 shrink-0">
-                        <User className="h-3.5 w-3.5" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-foreground">Regular Member</p>
-                        <p className="text-[11px] text-muted-foreground font-mono truncate">demo.member@ikimina.rw / DemoMember123!</p>
-                      </div>
-                    </div>
-                    <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
-                  </button>
+              <div className="pt-3 border-t border-border/60">
+                <button
+                  type="button"
+                  onClick={() => setShowDemoPanel((prev) => !prev)}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-muted/50 hover:bg-muted border border-border/70 text-xs font-bold text-foreground transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                    Test the app / Use demo account
+                  </span>
+                  <span className="text-[11px] text-muted-foreground font-medium">
+                    {showDemoPanel ? 'Hide ▲' : 'Show ▼'}
+                  </span>
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail('demo.accountant@ikimina.rw');
-                      setPassword('DemoAccountant123!');
-                      setStep('password');
-                    }}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 shrink-0">
-                        <KeyRound className="h-3.5 w-3.5" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-foreground">Senior Accountant</p>
-                        <p className="text-[11px] text-muted-foreground font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
-                      </div>
-                    </div>
-                    <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
-                  </button>
+                {showDemoPanel && (
+                  <div className="mt-2.5 space-y-2.5">
+                    <div className="grid grid-cols-1 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmail('demo.member@ikimina.rw');
+                          setPassword('DemoMember123!');
+                          setStep('password');
+                        }}
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 shrink-0">
+                            <User className="h-3.5 w-3.5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-foreground">Regular Member</p>
+                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.member@ikimina.rw / DemoMember123!</p>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                      </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail('demo.reviewer@ikimina.rw');
-                      setPassword('DemoReviewer123!');
-                      setStep('password');
-                    }}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 shrink-0">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-foreground">Compliance Reviewer</p>
-                        <p className="text-[11px] text-muted-foreground font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
-                      </div>
-                    </div>
-                    <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
-                  </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmail('demo.accountant@ikimina.rw');
+                          setPassword('DemoAccountant123!');
+                          setStep('password');
+                        }}
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 shrink-0">
+                            <KeyRound className="h-3.5 w-3.5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-foreground">Senior Accountant</p>
+                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                      </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail('demo.admin@ikimina.rw');
-                      setPassword('DemoAdmin123!');
-                      setStep('password');
-                    }}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 shrink-0">
-                        <ShieldCheck className="h-3.5 w-3.5" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-foreground">Regular Admin</p>
-                        <p className="text-[11px] text-muted-foreground font-mono truncate">demo.admin@ikimina.rw / DemoAdmin123!</p>
-                      </div>
-                    </div>
-                    <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
-                  </button>
-                </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmail('demo.reviewer@ikimina.rw');
+                          setPassword('DemoReviewer123!');
+                          setStep('password');
+                        }}
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 shrink-0">
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-foreground">Compliance Reviewer</p>
+                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                      </button>
 
-                <div className="p-2.5 rounded-xl bg-primary/5 border border-primary/15 text-[11px] text-muted-foreground space-y-1">
-                  <p className="font-bold text-foreground text-[11px]">How to Test the Complete Workflow:</p>
-                  <ol className="list-decimal list-inside space-y-0.5 leading-relaxed">
-                    <li><strong>Member</strong> submits savings or requests a loan.</li>
-                    <li><strong>Senior Accountant</strong> performs initial review/endorsement.</li>
-                    <li><strong>Compliance Reviewer</strong> completes second-tier review.</li>
-                    <li><strong>Admin</strong> gives final approval &amp; configures system settings.</li>
-                  </ol>
-                </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmail('demo.admin@ikimina.rw');
+                          setPassword('DemoAdmin123!');
+                          setStep('password');
+                        }}
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 shrink-0">
+                            <ShieldCheck className="h-3.5 w-3.5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-foreground">Regular Admin</p>
+                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.admin@ikimina.rw / DemoAdmin123!</p>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                      </button>
+                    </div>
+
+                    <div className="p-2.5 rounded-xl bg-primary/5 border border-primary/15 text-[11px] text-muted-foreground space-y-1">
+                      <p className="font-bold text-foreground text-[11px]">How to Test the Complete Workflow:</p>
+                      <ol className="list-decimal list-inside space-y-0.5 leading-relaxed">
+                        <li><strong>Member</strong> submits savings or requests a loan.</li>
+                        <li><strong>Senior Accountant</strong> performs initial review/endorsement.</li>
+                        <li><strong>Compliance Reviewer</strong> completes second-tier review.</li>
+                        <li><strong>Admin</strong> gives final approval &amp; configures system settings.</li>
+                      </ol>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </>
