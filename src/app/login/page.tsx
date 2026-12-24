@@ -379,13 +379,13 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowDemoPanel((prev) => !prev)}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-muted/50 hover:bg-muted border border-border/70 text-xs font-bold text-foreground transition-colors"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white shadow-md text-xs font-bold transition-colors"
                 >
                   <span className="flex items-center gap-2">
-                    <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                    <ShieldCheck className="h-4 w-4 text-white" />
                     Test the app / Use demo account
                   </span>
-                  <span className="text-[11px] text-muted-foreground font-medium">
+                  <span className="text-[11px] text-white/90 font-semibold">
                     {showDemoPanel ? 'Hide ▲' : 'Show ▼'}
                   </span>
                 </button>
