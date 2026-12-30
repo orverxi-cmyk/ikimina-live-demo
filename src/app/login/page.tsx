@@ -177,6 +177,9 @@ export default function LoginPage() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'standard') {
+      setShowDemoPanel(true);
+    }
     const emailParam = params.get('email');
     if (emailParam) {
       const cleanEmail = emailParam.trim().toLowerCase();
@@ -464,6 +467,16 @@ export default function LoginPage() {
                   )}
                 </div>
               )}
+
+              <div className="pt-2 text-center border-t border-border/60">
+                <button
+                  type="button"
+                  onClick={() => setShowDemoPanel(true)}
+                  className="text-xs text-primary font-semibold hover:underline focus:outline-none"
+                >
+                  Sign in with your own email →
+                </button>
+              </div>
             </div>
           ) : step === 'email' && (
             <form onSubmit={handleCheckEmail} className="space-y-4">
