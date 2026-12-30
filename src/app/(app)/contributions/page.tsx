@@ -27,6 +27,7 @@ import {
 } from '@/lib/finance-client';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { SendReminderButton } from '@/components/ui/send-reminder-button';
 import { formatCurrency } from '@/lib/currency';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -359,6 +360,9 @@ export default function ContributionsPage() {
                       <Badge variant="outline" className="text-[8px] uppercase font-bold border-blue-500/30 text-blue-600 bg-blue-500/5 shrink-0">
                         Payroll
                       </Badge>
+                    )}
+                    {['pending', 'pending_reviewer', 'reviewed'].includes(h.status) && (
+                      <SendReminderButton entityType="contribution" entityId={h.id} />
                     )}
                     {h.status === 'rejected' && !isManagement && (
                       <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => { setSelectedContribution(h); setIsVerifyOpen(true); }}>
