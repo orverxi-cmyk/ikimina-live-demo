@@ -358,27 +358,21 @@ export default function LoginPage() {
               </button>
 
               {showTestApp && (
-                <div className="space-y-2 pl-2 border-l-2 border-primary/30">
-                  {/* Nested collapsing button 1: Use demo account */}
+                <div className="space-y-2 pl-2 pt-1">
+                  {/* Nested link 1: + / - Use demo account */}
                   <button
                     type="button"
                     onClick={() => {
                       setShowDemoAccountsList((prev) => !prev);
                       setShowDemoInstructions(false);
                     }}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-primary/90 hover:bg-primary text-white shadow-sm text-xs font-bold transition-colors"
+                    className="w-full flex items-center justify-between py-1 text-xs font-bold text-foreground hover:text-primary transition-colors text-left"
                   >
-                    <span className="flex items-center gap-2">
-                      <User className="h-3.5 w-3.5 text-white" />
-                      Use demo account
-                    </span>
-                    <span className="text-[11px] text-white/90 font-semibold">
-                      {showDemoAccountsList ? 'Hide ▲' : 'Show ▼'}
-                    </span>
+                    <span>{showDemoAccountsList ? '−' : '+'} Use demo account</span>
                   </button>
 
                   {showDemoAccountsList && (
-                    <div className="grid grid-cols-1 gap-2 pt-0.5">
+                    <div className="space-y-2 pl-3 pb-1">
                       <button
                         type="button"
                         onClick={() => {
@@ -386,18 +380,13 @@ export default function LoginPage() {
                           setPassword('DemoMember123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
+                        className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
-                            <User className="h-3.5 w-3.5 text-white" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs font-bold text-white">Regular Member</p>
-                            <p className="text-[11px] text-white/80 font-mono truncate">demo.member@ikimina.rw / DemoMember123!</p>
-                          </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Regular Member</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.member@ikimina.rw / DemoMember123!</p>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
+                        <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
 
                       <button
@@ -407,18 +396,13 @@ export default function LoginPage() {
                           setPassword('DemoAccountant123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
+                        className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
-                            <KeyRound className="h-3.5 w-3.5 text-white" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs font-bold text-white">Senior Accountant</p>
-                            <p className="text-[11px] text-white/80 font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
-                          </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Senior Accountant</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
+                        <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
 
                       <button
@@ -428,18 +412,13 @@ export default function LoginPage() {
                           setPassword('DemoReviewer123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
+                        className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-white" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs font-bold text-white">Compliance Reviewer</p>
-                            <p className="text-[11px] text-white/80 font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
-                          </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Compliance Reviewer</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
+                        <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
 
                       <button
@@ -449,42 +428,31 @@ export default function LoginPage() {
                           setPassword('DemoAdmin123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
+                        className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
-                            <ShieldCheck className="h-3.5 w-3.5 text-white" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs font-bold text-white">Regular Admin</p>
-                            <p className="text-[11px] text-white/80 font-mono truncate">demo.admin@ikimina.rw / DemoAdmin123!</p>
-                          </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Regular Admin</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.admin@ikimina.rw / DemoAdmin123!</p>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
+                        <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
                     </div>
                   )}
 
-                  {/* Nested collapsing button 2: Instructions */}
+                  {/* Nested link 2: + / - Instructions */}
                   <button
                     type="button"
                     onClick={() => {
                       setShowDemoInstructions((prev) => !prev);
                       setShowDemoAccountsList(false);
                     }}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-primary/90 hover:bg-primary text-white shadow-sm text-xs font-bold transition-colors"
+                    className="w-full flex items-center justify-between py-1 text-xs font-bold text-foreground hover:text-primary transition-colors text-left"
                   >
-                    <span className="flex items-center gap-2">
-                      <KeyRound className="h-3.5 w-3.5 text-white" />
-                      Instructions
-                    </span>
-                    <span className="text-[11px] text-white/90 font-semibold">
-                      {showDemoInstructions ? 'Hide ▲' : 'Show ▼'}
-                    </span>
+                    <span>{showDemoInstructions ? '−' : '+'} Instructions</span>
                   </button>
 
                   {showDemoInstructions && (
-                    <div className="px-2 py-1.5 text-[11px] text-muted-foreground space-y-1">
+                    <div className="pl-3 py-1 text-[11px] text-muted-foreground space-y-1">
                       <p className="font-bold text-muted-foreground text-[11px]">How to Test the Complete Workflow:</p>
                       <ol className="list-decimal list-inside space-y-0.5 leading-relaxed">
                         <li><strong className="text-muted-foreground">Member</strong> submits savings or requests a loan.</li>
