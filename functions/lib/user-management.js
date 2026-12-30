@@ -608,7 +608,7 @@ exports.deleteMember = (0, https_1.onCall)({ cors: true }, async (request) => {
         throw new https_1.HttpsError('unauthenticated', 'Authentication required.');
     const db = admin.firestore();
     const callerEmail = (request.auth.token.email || '').toLowerCase().trim();
-    if (callerEmail === 'demo.admin@ikimina.rw' || callerEmail === 'demo.member@ikimina.rw') {
+    if (['demo.admin@ikimina.rw', 'demo.member@ikimina.rw', 'demo.accountant@ikimina.rw', 'demo.reviewer@ikimina.rw'].includes(callerEmail)) {
         throw new https_1.HttpsError('permission-denied', 'Demo accounts do not have permission to delete user accounts.');
     }
     const adminSnap = await db.collection('users').doc(request.auth.uid).get();
@@ -950,7 +950,7 @@ exports.approveAccountDeletion = (0, https_1.onCall)({ cors: true }, async (requ
         throw new https_1.HttpsError('unauthenticated', 'Authentication required.');
     const db = admin.firestore();
     const callerEmail = (request.auth.token.email || '').toLowerCase().trim();
-    if (callerEmail === 'demo.admin@ikimina.rw' || callerEmail === 'demo.member@ikimina.rw') {
+    if (['demo.admin@ikimina.rw', 'demo.member@ikimina.rw', 'demo.accountant@ikimina.rw', 'demo.reviewer@ikimina.rw'].includes(callerEmail)) {
         throw new https_1.HttpsError('permission-denied', 'Demo accounts do not have permission to approve account deletions.');
     }
     const adminSnap = await db.collection('users').doc(request.auth.uid).get();
@@ -1519,7 +1519,7 @@ exports.wipeDemoUsers = (0, https_1.onCall)({ cors: true }, async (request) => {
     if (!isSuperAdmin) {
         throw new https_1.HttpsError('permission-denied', 'Only Super Administrators can purge demo accounts.');
     }
-    const demoEmails = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw'];
+    const demoEmails = ['demo.admin@ikimina.rw', 'demo.member@ikimina.rw', 'demo.accountant@ikimina.rw', 'demo.reviewer@ikimina.rw'];
     let deletedAuthCount = 0;
     let deletedFirestoreCount = 0;
     for (const email of demoEmails) {

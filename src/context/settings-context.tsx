@@ -123,6 +123,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       root.style.setProperty('--background', bgHsl);
     }
     document.body.style.backgroundColor = bgHex;
+    const iconHsl = hexToHslString(settings.iconColor || '#2563eb');
+    if (iconHsl) {
+      root.style.setProperty('--icon-color', iconHsl);
+    }
     root.style.setProperty('--radius', settings.borderRadius || '10px');
     root.setAttribute('data-sidebar-theme', settings.sidebarTheme || 'light');
 
@@ -132,7 +136,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       institutional: 'Georgia, "Times New Roman", Cambria, ui-serif, serif',
     };
     document.body.style.fontFamily = fontMap[settings.fontFamily || 'sans'] || fontMap.sans;
-  }, [settings.primaryColor, settings.accentColor, settings.backgroundColor, settings.borderRadius, settings.sidebarTheme, settings.fontFamily]);
+  }, [settings.primaryColor, settings.accentColor, settings.backgroundColor, settings.iconColor, settings.borderRadius, settings.sidebarTheme, settings.fontFamily]);
 
   return (
     <SettingsContext.Provider value={{ settings, loading, refreshSettings: fetchSettings }}>

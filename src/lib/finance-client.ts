@@ -64,6 +64,7 @@ export type SystemSettings = {
   primaryColor?: string;
   accentColor?: string;
   backgroundColor?: string;
+  iconColor?: string;
   logoUrl?: string;
   borderRadius?: '4px' | '10px' | '16px' | string;
   sidebarTheme?: 'light' | 'dark' | 'brand' | string;
@@ -103,6 +104,7 @@ export const DEFAULT_SETTINGS: SystemSettings = {
   primaryColor: '#2563eb',
   accentColor: '#16a34a',
   backgroundColor: '#ffffff',
+  iconColor: '#2563eb',
   logoUrl: '',
   borderRadius: '10px',
   sidebarTheme: 'light',
@@ -394,6 +396,7 @@ export async function updateFinancialSettingsAction(data: {
   primaryColor?: string,
   accentColor?: string,
   backgroundColor?: string,
+  iconColor?: string,
   logoUrl?: string,
   borderRadius?: string,
   sidebarTheme?: string,

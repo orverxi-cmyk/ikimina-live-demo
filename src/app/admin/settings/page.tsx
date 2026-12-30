@@ -99,6 +99,7 @@ export default function AdminSettingsPage() {
   const [primaryColor, setPrimaryColor] = useState<string>('#2563eb');
   const [accentColor, setAccentColor] = useState<string>('#16a34a');
   const [backgroundColor, setBackgroundColor] = useState<string>('#ffffff');
+  const [iconColor, setIconColor] = useState<string>('#2563eb');
   const [logoUrl, setLogoUrl] = useState<string>('');
   const [borderRadius, setBorderRadius] = useState<string>('10px');
   const [sidebarTheme, setSidebarTheme] = useState<string>('light');
@@ -244,6 +245,7 @@ export default function AdminSettingsPage() {
       if (settings.primaryColor) setPrimaryColor(settings.primaryColor);
       if (settings.accentColor) setAccentColor(settings.accentColor);
       if (settings.backgroundColor) setBackgroundColor(settings.backgroundColor);
+      if (settings.iconColor) setIconColor(settings.iconColor);
       if (settings.logoUrl !== undefined) setLogoUrl(settings.logoUrl);
       if (settings.borderRadius) setBorderRadius(settings.borderRadius);
       if (settings.sidebarTheme) setSidebarTheme(settings.sidebarTheme);
@@ -520,6 +522,7 @@ export default function AdminSettingsPage() {
     const primaryColorVal = (formData.get('primaryColor') as string)?.trim() || primaryColor || '#2563eb';
     const accentColorVal = (formData.get('accentColor') as string)?.trim() || accentColor || '#16a34a';
     const backgroundColorVal = (formData.get('backgroundColor') as string)?.trim() || backgroundColor || '#ffffff';
+    const iconColorVal = (formData.get('iconColor') as string)?.trim() || iconColor || '#2563eb';
     const logoUrlVal = (formData.get('logoUrl') as string)?.trim() ?? logoUrl;
     const aboutUsVal = (formData.get('aboutUs') as string)?.trim() ?? aboutUs;
     const termsOfServiceVal = (formData.get('termsOfService') as string)?.trim() ?? termsOfService;
@@ -546,6 +549,7 @@ export default function AdminSettingsPage() {
         primaryColor: primaryColorVal,
         accentColor: accentColorVal,
         backgroundColor: backgroundColorVal,
+        iconColor: iconColorVal,
         logoUrl: logoUrlVal,
         borderRadius,
         sidebarTheme,
@@ -1258,13 +1262,14 @@ export default function AdminSettingsPage() {
                         setPrimaryColor('#2563eb');
                         setAccentColor('#16a34a');
                         setBackgroundColor('#ffffff');
+                        setIconColor('#2563eb');
                       }}
                       className="h-7 px-2.5 text-[11px] font-bold text-muted-foreground hover:text-foreground"
                     >
                       <RotateCcw className="h-3 w-3 mr-1" /> Reset Defaults
                     </Button>
                   </div>
-                  <div className="grid gap-6 md:grid-cols-3">
+                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                     <div className="space-y-2">
                       <Label htmlFor="primaryColor" className="text-xs font-bold">Primary Color (Replaces Blue)</Label>
                       <div className="flex items-center gap-2">
@@ -1339,6 +1344,31 @@ export default function AdminSettingsPage() {
                         Sets the global page background across member and admin portals.
                       </p>
                     </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="iconColor" className="text-xs font-bold">App Icon Color</Label>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="color"
+                          value={iconColor}
+                          onChange={(e) => setIconColor(e.target.value)}
+                          className="h-11 w-14 rounded-[10px] border border-border bg-muted p-1 cursor-pointer shrink-0"
+                          aria-label="Icon color picker"
+                        />
+                        <Input
+                          id="iconColor"
+                          name="iconColor"
+                          value={iconColor}
+                          onChange={(e) => setIconColor(e.target.value)}
+                          placeholder="#2563eb"
+                          maxLength={7}
+                          className="h-11 rounded-[10px] bg-muted border-none font-mono font-bold uppercase"
+                        />
+                      </div>
+                      <p className="text-[10px] text-muted-foreground">
+                        Sets the color of icons throughout the application.
+                      </p>
+                    </div>
                   </div>
                 </div>
 
@@ -1370,7 +1400,7 @@ export default function AdminSettingsPage() {
                     </p>
                   </div>
 
-                  <div className="grid gap-6 md:grid-cols-3">
+                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                     <div className="space-y-2">
                       <Label className="text-xs font-bold">UI Corner Radius</Label>
                       <Select value={borderRadius} onValueChange={setBorderRadius}>

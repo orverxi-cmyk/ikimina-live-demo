@@ -32,6 +32,7 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 221 83% 53%;
     --accent-brand: 142 76% 36%;
+    --icon-color: 221 83% 53%;
     --radius: 10px; /* Standardized 10px Corners */
   }
 }
@@ -43,6 +44,11 @@
 .bg-emerald-600, .bg-green-600 { background-color: hsl(var(--accent-brand)) !important; }
 .text-emerald-600, .text-green-600 { color: hsl(var(--accent-brand)) !important; }
 .border-emerald-600, .border-green-600 { border-color: hsl(var(--accent-brand)) !important; }
+
+/* Global Icon Color (preserves explicit white/destructive icons on solid buttons) */
+svg.lucide:not(.text-white):not(.text-destructive):not(.text-primary-foreground) {
+  color: hsl(var(--icon-color));
+}
 
 /* Sidebar Surface Themes */
 [data-sidebar-theme="dark"] [data-sidebar="sidebar"] {

@@ -400,18 +400,18 @@ export default function LoginPage() {
                           setPassword('DemoMember123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 shrink-0">
-                            <User className="h-3.5 w-3.5" />
+                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
+                            <User className="h-3.5 w-3.5 text-white" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-foreground">Regular Member</p>
-                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.member@ikimina.rw / DemoMember123!</p>
+                            <p className="text-xs font-bold text-white">Regular Member</p>
+                            <p className="text-[11px] text-white/80 font-mono truncate">demo.member@ikimina.rw / DemoMember123!</p>
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
                       </button>
 
                       <button
@@ -421,18 +421,18 @@ export default function LoginPage() {
                           setPassword('DemoAccountant123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 shrink-0">
-                            <KeyRound className="h-3.5 w-3.5" />
+                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
+                            <KeyRound className="h-3.5 w-3.5 text-white" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-foreground">Senior Accountant</p>
-                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
+                            <p className="text-xs font-bold text-white">Senior Accountant</p>
+                            <p className="text-[11px] text-white/80 font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
                       </button>
 
                       <button
@@ -442,18 +442,18 @@ export default function LoginPage() {
                           setPassword('DemoReviewer123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 shrink-0">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-white" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-foreground">Compliance Reviewer</p>
-                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
+                            <p className="text-xs font-bold text-white">Compliance Reviewer</p>
+                            <p className="text-[11px] text-white/80 font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
                       </button>
 
                       <button
@@ -463,28 +463,28 @@ export default function LoginPage() {
                           setPassword('DemoAdmin123!');
                           setStep('password');
                         }}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted border border-border/70 text-left transition-colors"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-left transition-colors shadow-sm"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 shrink-0">
-                            <ShieldCheck className="h-3.5 w-3.5" />
+                          <div className="p-1.5 rounded-lg bg-white/15 text-white shrink-0">
+                            <ShieldCheck className="h-3.5 w-3.5 text-white" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-foreground">Regular Admin</p>
-                            <p className="text-[11px] text-muted-foreground font-mono truncate">demo.admin@ikimina.rw / DemoAdmin123!</p>
+                            <p className="text-xs font-bold text-white">Regular Admin</p>
+                            <p className="text-[11px] text-white/80 font-mono truncate">demo.admin@ikimina.rw / DemoAdmin123!</p>
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2">Use</Badge>
+                        <Badge variant="outline" className="text-[10px] font-bold shrink-0 ml-2 border-white/40 text-white">Use</Badge>
                       </button>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-primary/5 border border-primary/15 text-[11px] text-muted-foreground space-y-1">
-                      <p className="font-bold text-foreground text-[11px]">How to Test the Complete Workflow:</p>
+                    <div className="px-1 py-1.5 text-[11px] text-muted-foreground space-y-1">
+                      <p className="font-bold text-muted-foreground text-[11px]">How to Test the Complete Workflow:</p>
                       <ol className="list-decimal list-inside space-y-0.5 leading-relaxed">
-                        <li><strong>Member</strong> submits savings or requests a loan.</li>
-                        <li><strong>Senior Accountant</strong> performs initial review/endorsement.</li>
-                        <li><strong>Compliance Reviewer</strong> completes second-tier review.</li>
-                        <li><strong>Admin</strong> gives final approval &amp; configures system settings.</li>
+                        <li><strong className="text-muted-foreground">Member</strong> submits savings or requests a loan.</li>
+                        <li><strong className="text-muted-foreground">Senior Accountant</strong> performs initial review/endorsement.</li>
+                        <li><strong className="text-muted-foreground">Compliance Reviewer</strong> completes second-tier review.</li>
+                        <li><strong className="text-muted-foreground">Admin</strong> gives final approval &amp; configures system settings.</li>
                       </ol>
                     </div>
                   </div>
