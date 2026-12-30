@@ -69,7 +69,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showDemoPanel, setShowDemoPanel] = useState(false);
-  const [showTestApp, setShowTestApp] = useState(true);
+  const [showTestApp, setShowTestApp] = useState(false);
   const [showDemoAccountsList, setShowDemoAccountsList] = useState(false);
   const [showDemoInstructions, setShowDemoInstructions] = useState(false);
   
@@ -362,7 +362,10 @@ export default function LoginPage() {
                   {/* Nested collapsing button 1: Use demo account */}
                   <button
                     type="button"
-                    onClick={() => setShowDemoAccountsList((prev) => !prev)}
+                    onClick={() => {
+                      setShowDemoAccountsList((prev) => !prev);
+                      setShowDemoInstructions(false);
+                    }}
                     className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-primary/90 hover:bg-primary text-white shadow-sm text-xs font-bold transition-colors"
                   >
                     <span className="flex items-center gap-2">
@@ -465,7 +468,10 @@ export default function LoginPage() {
                   {/* Nested collapsing button 2: Instructions */}
                   <button
                     type="button"
-                    onClick={() => setShowDemoInstructions((prev) => !prev)}
+                    onClick={() => {
+                      setShowDemoInstructions((prev) => !prev);
+                      setShowDemoAccountsList(false);
+                    }}
                     className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-primary/90 hover:bg-primary text-white shadow-sm text-xs font-bold transition-colors"
                   >
                     <span className="flex items-center gap-2">
