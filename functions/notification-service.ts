@@ -127,7 +127,7 @@ export const sendOperationReminder = onCall({ cors: true }, async (request) => {
     type StaffRole = 'admin' | 'accountant' | 'reviewer' | 'auditor' | 'senior_accountant';
     let targetRoles: StaffRole[] = ['admin'];
     if (['pending', 'requested', 'pending_review', 'revision_requested'].includes(status)) {
-        targetRoles = ['senior_accountant', 'admin'];
+        targetRoles = ['senior_accountant'];
     } else if (status === 'pending_reviewer') {
         targetRoles = ['reviewer'];
     } else if (['reviewed', 'pending_approval'].includes(status)) {
