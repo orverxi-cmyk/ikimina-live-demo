@@ -366,7 +366,7 @@ export default function LoginPage() {
                       setShowDemoAccountsList((prev) => !prev);
                       setShowDemoInstructions(false);
                     }}
-                    className="w-full flex items-center justify-between py-1 text-xs font-bold text-foreground hover:text-primary transition-colors text-left"
+                    className="w-full flex items-center justify-between py-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors text-left"
                   >
                     <span>{showDemoAccountsList ? '−' : '+'} Use demo account</span>
                   </button>
@@ -446,7 +446,7 @@ export default function LoginPage() {
                       setShowDemoInstructions((prev) => !prev);
                       setShowDemoAccountsList(false);
                     }}
-                    className="w-full flex items-center justify-between py-1 text-xs font-bold text-foreground hover:text-primary transition-colors text-left"
+                    className="w-full flex items-center justify-between py-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors text-left"
                   >
                     <span>{showDemoInstructions ? '−' : '+'} Instructions</span>
                   </button>
