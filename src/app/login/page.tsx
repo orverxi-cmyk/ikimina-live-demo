@@ -383,8 +383,8 @@ export default function LoginPage() {
                         className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Regular Member</p>
-                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.member@ikimina.rw / DemoMember123!</p>
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Sign in as Member</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.member@ikimina.rw</p>
                         </div>
                         <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
@@ -399,8 +399,8 @@ export default function LoginPage() {
                         className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Senior Accountant</p>
-                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.accountant@ikimina.rw / DemoAccountant123!</p>
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Sign in as Senior Accountant</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.accountant@ikimina.rw</p>
                         </div>
                         <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
@@ -415,8 +415,8 @@ export default function LoginPage() {
                         className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Compliance Reviewer</p>
-                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.reviewer@ikimina.rw / DemoReviewer123!</p>
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Sign in as Reviewer</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.reviewer@ikimina.rw</p>
                         </div>
                         <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
@@ -431,8 +431,8 @@ export default function LoginPage() {
                         className="w-full flex items-center justify-between py-1 text-left hover:text-primary transition-colors group"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Regular Admin</p>
-                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.admin@ikimina.rw / DemoAdmin123!</p>
+                          <p className="text-xs font-bold text-foreground group-hover:text-primary">Sign in as Admin</p>
+                          <p className="text-[11px] text-muted-foreground font-mono truncate">demo.admin@ikimina.rw</p>
                         </div>
                         <span className="text-[11px] font-bold text-primary shrink-0 ml-2">Use →</span>
                       </button>
@@ -453,12 +453,12 @@ export default function LoginPage() {
 
                   {showDemoInstructions && (
                     <div className="pl-3 py-1 text-[11px] text-muted-foreground space-y-1">
-                      <p className="font-bold text-muted-foreground text-[11px]">How to Test the Complete Workflow:</p>
+                      <p className="font-bold text-muted-foreground text-[11px]">Workflow:</p>
                       <ol className="list-decimal list-inside space-y-0.5 leading-relaxed">
-                        <li><strong className="text-muted-foreground">Member</strong> submits savings or requests a loan.</li>
-                        <li><strong className="text-muted-foreground">Senior Accountant</strong> performs initial review/endorsement.</li>
-                        <li><strong className="text-muted-foreground">Compliance Reviewer</strong> completes second-tier review.</li>
-                        <li><strong className="text-muted-foreground">Admin</strong> gives final approval &amp; configures system settings.</li>
+                        <li><strong className="text-muted-foreground">Member</strong> — Submit savings or loan</li>
+                        <li><strong className="text-muted-foreground">Senior Accountant</strong> — Initial review</li>
+                        <li><strong className="text-muted-foreground">Reviewer</strong> — Compliance check</li>
+                        <li><strong className="text-muted-foreground">Admin</strong> — Final approval</li>
                       </ol>
                     </div>
                   )}
