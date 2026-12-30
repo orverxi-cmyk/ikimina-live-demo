@@ -1641,3 +1641,29 @@ export async function wipeDemoUsersAction() {
     throw formatFinanceActionError(error, 'Failed to purge demo accounts.');
   }
 }
+
+
+export type ReminderEntityType =
+  | 'contribution'
+  | 'loan'
+  | 'repayment'
+  | 'expense'
+  | 'interest_distribution'
+  | 'final_payout'
+  | 'contribution_batch'
+  | 'member_batch'
+  | 'account_deletion';
+
+export async function sendOperationReminderAction(data: {
+  entityType: ReminderEntityType;
+  entityId: string;
+}) {
+  const functions = getFinanceFunctions();
+  const fn = httpsCallable(functions, 'sendOperationReminder');
+  try {
+    const result = await fn(data);
+    return result.data as { success: boolean; targetRoles: string[] };
+  } catch (error: any) {
+    throw formatFinanceActionError(error, 'Failed to send approval reminder.');
+  }
+}

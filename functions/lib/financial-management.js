@@ -1059,7 +1059,7 @@ exports.updateFinancialSettings = (0, https_1.onCall)({ cors: true }, async (req
     if (((_a = adminSnap.data()) === null || _a === void 0 ? void 0 : _a.role) !== 'admin') {
         throw new https_1.HttpsError('permission-denied', 'Admin privileges required.');
     }
-    const { currency, loanInterestRate, interestModel, interestType, contributionInterestRate, maxLoanPercentage, maxLendingPoolPercentage, maxRepaymentPeriod, minLoanAmount, penaltyRate, depositBankName, depositAccountNumber, infrastructureBranding, appName, primaryColor, accentColor, backgroundColor, logoUrl, borderRadius, sidebarTheme, fontFamily, showDemoLogins, aboutUs, termsOfService, privacyPolicy, copyrightNotice, justification } = request.data;
+    const { currency, loanInterestRate, interestModel, interestType, contributionInterestRate, maxLoanPercentage, maxLendingPoolPercentage, maxRepaymentPeriod, minLoanAmount, penaltyRate, depositBankName, depositAccountNumber, infrastructureBranding, appName, primaryColor, accentColor, backgroundColor, iconColor, logoUrl, borderRadius, sidebarTheme, fontFamily, showDemoLogins, aboutUs, termsOfService, privacyPolicy, copyrightNotice, justification } = request.data;
     try {
         const batch = db.batch();
         const settingsRef = db.collection('settings').doc('financials');
@@ -1081,6 +1081,7 @@ exports.updateFinancialSettings = (0, https_1.onCall)({ cors: true }, async (req
             primaryColor: primaryColor ? String(primaryColor).trim() : '#2563eb',
             accentColor: accentColor ? String(accentColor).trim() : '#16a34a',
             backgroundColor: backgroundColor ? String(backgroundColor).trim() : '#ffffff',
+            iconColor: iconColor ? String(iconColor).trim() : '#2563eb',
             logoUrl: logoUrl !== undefined ? String(logoUrl).trim() : '',
             borderRadius: borderRadius ? String(borderRadius).trim() : '10px',
             sidebarTheme: sidebarTheme ? String(sidebarTheme).trim() : 'light',
@@ -1330,6 +1331,7 @@ exports.getSystemSettings = (0, https_1.onCall)({ cors: true }, async (request) 
             primaryColor: '#2563eb',
             accentColor: '#16a34a',
             backgroundColor: '#ffffff',
+            iconColor: '#2563eb',
             logoUrl: '',
             borderRadius: '10px',
             sidebarTheme: 'light',
@@ -1361,6 +1363,7 @@ exports.getSystemSettings = (0, https_1.onCall)({ cors: true }, async (request) 
         primaryColor: data.primaryColor || '#2563eb',
         accentColor: data.accentColor || '#16a34a',
         backgroundColor: data.backgroundColor || '#ffffff',
+        iconColor: data.iconColor || '#2563eb',
         logoUrl: data.logoUrl || '',
         borderRadius: data.borderRadius || '10px',
         sidebarTheme: data.sidebarTheme || 'light',

@@ -69,3 +69,92 @@ export async function notifyRoles(
         console.warn('Failed to dispatch notifications to roles:', e);
     }
 }
+
+
+import { onCall, HttpsError } from 'firebase-functions/v2/https';
+
+const ENTITY_COLLECTION_MAP: Record<string, { collection: string; label: string; actionUrl: string }> = {
+    contribution: { collection: 'contributions', label: 'Contribution', actionUrl: '/admin/approvals?tab=contributions' },
+    loan: { collection: 'loans', label: 'Loan Application', actionUrl: '/admin/approvals?tab=loans' },
+    repayment: { collection: 'repayments', label: 'Loan Repayment', actionUrl: '/admin/approvals?tab=repayments' },
+    expense: { collection: 'expenses', label: 'Expense Request', actionUrl: '/admin/approvals?tab=expenses' },
+    interest_distribution: { collection: 'interest_distribution_requests', label: 'Interest Distribution', actionUrl: '/admin/approvals?tab=interest' },
+    final_payout: { collection: 'final_payouts', label: 'Final Payout', actionUrl: '/admin/final-payouts' },
+    contribution_batch: { collection: 'contribution_batches', label: 'Contribution Batch', actionUrl: '/admin/approvals?tab=batches' },
+    member_batch: { collection: 'member_registration_batches', label: 'Member Enrollment Batch', actionUrl: '/admin/approvals?tab=members' },
+    account_deletion: { collection: 'account_deletion_requests', label: 'Account Deletion Request', actionUrl: '/admin/approvals?tab=deletions' },
+};
+
+export const sendOperationReminder = onCall({ cors: true }, async (request) => {
+    if (!request.auth) throw new HttpsError('unauthenticated', 'Authentication required.');
+
+    const { entityType, entityId } = request.data || {};
+    const cfg = ENTITY_COLLECTION_MAP[String(entityType || '')];
+    if (!cfg || !entityId) {
+        throw new HttpsError('invalid-argument', 'Valid entityType and entityId are required.');
+    }
+
+    const db = admin.firestore();
+    const callerSnap = await db.collection('users').doc(request.auth.uid).get();
+    const callerData = callerSnap.data() || {};
+    const callerRole = callerData.role || 'member';
+    const isStaff = ['admin', 'management', 'senior_accountant', 'reviewer', 'accountant'].includes(callerRole);
+
+    const docRef = db.collection(cfg.collection).doc(String(entityId));
+    const docSnap = await docRef.get();
+    if (!docSnap.exists) {
+        throw new HttpsError('not-found', `${cfg.label} not found.`);
+    }
+
+    const docData = docSnap.data()!;
+    const ownerId = docData.memberId || docData.userId || docData.initiatedBy || docData.requestedBy;
+    if (!isStaff && ownerId !== request.auth.uid) {
+        throw new HttpsError('permission-denied', 'You can only send reminders for your own pending requests.');
+    }
+
+    const status = String(docData.status || 'pending');
+    if (['approved', 'verified', 'rejected', 'completed', 'cancelled', 'withdrawn', 'reversed'].includes(status)) {
+        throw new HttpsError('failed-precondition', `This ${cfg.label.toLowerCase()} is already ${status}.`);
+    }
+
+    // 12-hour cooldown per item
+    const lastRemindedAt = docData.lastRemindedAt?.toMillis?.() || 0;
+    const twelveHoursMs = 12 * 60 * 60 * 1000;
+    if (lastRemindedAt && Date.now() - lastRemindedAt < twelveHoursMs) {
+        throw new HttpsError('resource-exhausted', 'A reminder was already sent recently. Please wait 12 hours before sending another.');
+    }
+
+    let targetRoles: string[] = ['admin'];
+    if (['pending', 'requested', 'pending_review', 'revision_requested'].includes(status)) {
+        targetRoles = ['senior_accountant', 'admin'];
+    } else if (status === 'pending_reviewer') {
+        targetRoles = ['reviewer', 'management'];
+    } else if (['reviewed', 'pending_approval'].includes(status)) {
+        targetRoles = ['admin'];
+    }
+
+    const senderName = callerData.name || callerData.email || 'A user';
+    await notifyRoles(db, targetRoles, {
+        title: `Approval Reminder: ${cfg.label}`,
+        message: `${senderName} sent a reminder to review/approve ${cfg.label} (#${String(entityId).slice(0, 7)}) currently in "${status}" status.`,
+        type: 'system',
+        severity: 'warning',
+        actionUrl: cfg.actionUrl,
+        metadata: { entityType, entityId, remindedBy: request.auth.uid },
+    });
+
+    await docRef.update({
+        lastRemindedAt: admin.firestore.FieldValue.serverTimestamp(),
+        lastRemindedBy: request.auth.uid,
+    });
+
+    await db.collection('audit_logs').add({
+        adminId: request.auth.uid,
+        action: 'SEND_APPROVAL_REMINDER',
+        justification: `Sent approval reminder for ${cfg.label} (${entityId})`,
+        details: { entityType, entityId, status, targetRoles },
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+    });
+
+    return { success: true, targetRoles };
+});
