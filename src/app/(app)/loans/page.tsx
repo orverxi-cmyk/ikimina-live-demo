@@ -74,6 +74,7 @@ import {
   confirmLoanDetailsAction
 } from '@/lib/finance-client';
 import { parseAppError, isBrowserOffline } from '@/lib/error-handler';
+import { SendReminderButton } from '@/components/ui/send-reminder-button';
 import { formatCurrency } from '@/lib/currency';
 import { parseSafeDate, safeFormatDate } from '@/lib/loan-utils';
 import Link from 'next/link';
@@ -928,17 +929,20 @@ function LoansPageContent() {
                     </p>
                   </div>
                 </div>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setLoanToWithdraw(myPending);
-                    setIsWithdrawOpen(true);
-                  }}
-                  className="rounded-xl border-blue-500/40 text-blue-700 dark:text-blue-300 hover:bg-blue-500/10 font-bold text-xs gap-1.5 shrink-0"
-                >
-                  <Undo2 className="h-3.5 w-3.5" /> Withdraw Request
-                </Button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <SendReminderButton entityType="loan" entityId={myPending.id} />
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setLoanToWithdraw(myPending);
+                      setIsWithdrawOpen(true);
+                    }}
+                    className="rounded-xl border-blue-500/40 text-blue-700 dark:text-blue-300 hover:bg-blue-500/10 font-bold text-xs gap-1.5 shrink-0"
+                  >
+                    <Undo2 className="h-3.5 w-3.5" /> Withdraw Request
+                  </Button>
+                </div>
               </div>
             )}
 
@@ -1302,6 +1306,9 @@ function LoansPageContent() {
                               >
                                 <CheckCircle2 className="h-3 w-3 mr-1" /> Confirm Loan Balance
                               </Button>
+                            )}
+                            {['requested', 'pending_reviewer', 'reviewed'].includes(loan.status) && isOwner && (
+                              <SendReminderButton entityType="loan" entityId={loan.id} />
                             )}
                             {loan.status === 'requested' && isOwner && (
                               <Button
