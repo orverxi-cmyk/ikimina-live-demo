@@ -29,6 +29,28 @@ const SettingsContext = createContext<SettingsContextValue>({
 
 const SETTINGS_CACHE_KEY = 'ikimina_system_settings';
 
+function getRelativeLuminance(hex: string): number | null {
+  const clean = hex.replace('#', '').trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+  const toLinear = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const r = toLinear(parseInt(clean.slice(0, 2), 16));
+  const g = toLinear(parseInt(clean.slice(2, 4), 16));
+  const b = toLinear(parseInt(clean.slice(4, 6), 16));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function getContrastRatio(hex1: string, hex2: string): number {
+  const l1 = getRelativeLuminance(hex1);
+  const l2 = getRelativeLuminance(hex2);
+  if (l1 === null || l2 === null) return 21;
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 function hexToHslString(hex: string): string | null {
   const clean = hex.replace('#', '').trim();
   if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
@@ -123,7 +145,11 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       root.style.setProperty('--background', bgHsl);
     }
     document.body.style.backgroundColor = bgHex;
-    const iconHsl = hexToHslString(settings.iconColor || '#2563eb');
+    const iconHex = settings.iconColor || '#2563eb';
+    const contrast = getContrastRatio(iconHex, bgHex);
+    const bgLum = getRelativeLuminance(bgHex);
+    const safeIconHex = contrast < 3.0 ? ((bgLum !== null && bgLum > 0.4) ? '#0f172a' : '#ffffff') : iconHex;
+    const iconHsl = hexToHslString(safeIconHex);
     if (iconHsl) {
       root.style.setProperty('--icon-color', iconHsl);
     }

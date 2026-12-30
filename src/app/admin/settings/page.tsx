@@ -1367,6 +1367,11 @@ export default function AdminSettingsPage() {
                       </div>
                       <p className="text-[10px] text-muted-foreground">
                         Sets the color of icons throughout the application.
+                        {iconColor.toLowerCase() === backgroundColor.toLowerCase() && (
+                          <span className="block text-amber-600 font-semibold mt-0.5">
+                            Matches background — automatic high-contrast fallback will be applied for visibility.
+                          </span>
+                        )}
                       </p>
                     </div>
                   </div>
