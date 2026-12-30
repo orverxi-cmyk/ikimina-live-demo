@@ -135,12 +135,17 @@ export const sendOperationReminder = onCall({ cors: true }, async (request) => {
     }
 
     const senderName = callerData.name || callerData.email || 'A user';
+    const amt = docData.amount !== undefined ? `${Number(docData.amount).toLocaleString()} RWF` : '';
+    const subjectName = docData.memberName || docData.userName || docData.title || docData.description || '';
+    const humanSummary = [amt, subjectName ? `for ${subjectName}` : ''].filter(Boolean).join(' ');
+    const targetUrl = `${cfg.actionUrl}${cfg.actionUrl.includes('?') ? '&' : '?'}highlight=${encodeURIComponent(String(entityId))}`;
+
     await notifyRoles(db, targetRoles, {
         title: `Approval Reminder: ${cfg.label}`,
-        message: `${senderName} sent a reminder to review/approve ${cfg.label} (#${String(entityId).slice(0, 7)}) currently in "${status}" status.`,
+        message: `${senderName} has sent you a reminder on the ${cfg.label}${humanSummary ? ` (${humanSummary})` : ''}. Please review/approve the request.`,
         type: 'system',
         severity: 'warning',
-        actionUrl: cfg.actionUrl,
+        actionUrl: targetUrl,
         metadata: { entityType, entityId, remindedBy: request.auth.uid },
     });
 
