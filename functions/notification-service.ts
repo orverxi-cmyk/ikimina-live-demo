@@ -124,11 +124,12 @@ export const sendOperationReminder = onCall({ cors: true }, async (request) => {
         throw new HttpsError('resource-exhausted', 'A reminder was already sent recently. Please wait 12 hours before sending another.');
     }
 
-    let targetRoles: string[] = ['admin'];
+    type StaffRole = 'admin' | 'accountant' | 'reviewer' | 'auditor' | 'senior_accountant';
+    let targetRoles: StaffRole[] = ['admin'];
     if (['pending', 'requested', 'pending_review', 'revision_requested'].includes(status)) {
         targetRoles = ['senior_accountant', 'admin'];
     } else if (status === 'pending_reviewer') {
-        targetRoles = ['reviewer', 'management'];
+        targetRoles = ['reviewer'];
     } else if (['reviewed', 'pending_approval'].includes(status)) {
         targetRoles = ['admin'];
     }
