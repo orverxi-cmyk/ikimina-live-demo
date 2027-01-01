@@ -85,7 +85,7 @@ export function SendReminderButton({ entityType, entityId, className }: SendRemi
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-md rounded-2xl" onClick={(e) => e.stopPropagation()}>
+        <DialogContent className="sm:max-w-md rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-xl" onClick={(e) => e.stopPropagation()}>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Bell className="h-4 w-4 text-amber-600" />
