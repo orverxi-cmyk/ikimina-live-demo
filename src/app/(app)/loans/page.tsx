@@ -1301,7 +1301,10 @@ function LoansPageContent() {
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  onClick={() => setSelectedLoan(loan)}
+                                  onClick={() => {
+                                    setSelectedLoan(loan);
+                                    setIsReviewOpen(true);
+                                  }}
                                   className="h-7 text-xs font-semibold rounded-lg"
                                 >
                                   View
