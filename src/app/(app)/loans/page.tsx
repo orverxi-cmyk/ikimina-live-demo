@@ -75,6 +75,7 @@ import {
 } from '@/lib/finance-client';
 import { parseAppError, isBrowserOffline } from '@/lib/error-handler';
 import { SendReminderButton } from '@/components/ui/send-reminder-button';
+import { ApprovalProgressTracker } from '@/components/ui/approval-progress-tracker';
 import { formatCurrency } from '@/lib/currency';
 import { parseSafeDate, safeFormatDate } from '@/lib/loan-utils';
 import Link from 'next/link';
@@ -1643,6 +1644,7 @@ function LoansPageContent() {
 
                 {/* Body */}
                 <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 overflow-y-auto">
+                  <ApprovalProgressTracker status={selectedLoan.status} />
                   {/* Applicant Profile Bar */}
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white dark:bg-card border border-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <div className="flex items-center gap-3 min-w-0">
