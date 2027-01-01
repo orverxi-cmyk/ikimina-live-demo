@@ -1296,18 +1296,29 @@ function LoansPageContent() {
                           </TableCell>
                           <TableCell className="font-bold text-primary">{formatCurrency(loan.balance || 0, currency)}</TableCell>
                           <TableCell className="text-right px-6">
-                            {loan.status === 'pending_member_confirmation' && isOwner && (
-                              <Button
-                                size="sm"
-                                onClick={() => {
-                                  setSelectedLoan(loan);
-                                  setIsConfirmDetailsOpen(true);
-                                }}
-                                className="h-7 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white mr-1"
-                              >
-                                <CheckCircle2 className="h-3 w-3 mr-1" /> Confirm Loan Balance
-                              </Button>
-                            )}
+                            <div className="flex items-center justify-end gap-1">
+                              {isOwner && (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => setSelectedLoan(loan)}
+                                  className="h-7 text-xs font-semibold rounded-lg"
+                                >
+                                  View
+                                </Button>
+                              )}
+                              {loan.status === 'pending_member_confirmation' && isOwner && (
+                                <Button
+                                  size="sm"
+                                  onClick={() => {
+                                    setSelectedLoan(loan);
+                                    setIsConfirmDetailsOpen(true);
+                                  }}
+                                  className="h-7 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white"
+                                >
+                                  <CheckCircle2 className="h-3 w-3 mr-1" /> Confirm Loan Balance
+                                </Button>
+                              )}
                             {['requested', 'pending_reviewer', 'reviewed'].includes(loan.status) && isOwner && (
                               <SendReminderButton entityType="loan" entityId={loan.id} />
                             )}
@@ -1337,6 +1348,7 @@ function LoansPageContent() {
                                 </Link>
                               </Button>
                             )}
+                            </div>
                           </TableCell>
                         </TableRow>
                       );

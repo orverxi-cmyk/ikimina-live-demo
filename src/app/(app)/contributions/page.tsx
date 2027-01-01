@@ -364,6 +364,17 @@ export default function ContributionsPage() {
                     {['pending', 'pending_reviewer', 'reviewed'].includes(h.status) && (
                       <SendReminderButton entityType="contribution" entityId={h.id} />
                     )}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-6 px-2 text-xs font-semibold rounded-md shrink-0"
+                      onClick={() => {
+                        setSelectedContribution(h);
+                        setIsVerifyOpen(true);
+                      }}
+                    >
+                      View
+                    </Button>
                     {h.status === 'rejected' && !isManagement && (
                       <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => { setSelectedContribution(h); setIsVerifyOpen(true); }}>
                          <AlertCircle className="h-3.5 w-3.5 text-destructive" />
