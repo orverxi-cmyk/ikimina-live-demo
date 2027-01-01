@@ -88,7 +88,7 @@ const ENTITY_COLLECTION_MAP: Record<string, { collection: string; label: string;
 export const sendOperationReminder = onCall({ cors: true }, async (request) => {
     if (!request.auth) throw new HttpsError('unauthenticated', 'Authentication required.');
 
-    const { entityType, entityId } = request.data || {};
+    const { entityType, entityId, targetRole, customMessage, repeatDaily } = request.data || {};
     const cfg = ENTITY_COLLECTION_MAP[String(entityType || '')];
     if (!cfg || !entityId) {
         throw new HttpsError('invalid-argument', 'Valid entityType and entityId are required.');
@@ -125,8 +125,11 @@ export const sendOperationReminder = onCall({ cors: true }, async (request) => {
     }
 
     type StaffRole = 'admin' | 'accountant' | 'reviewer' | 'auditor' | 'senior_accountant';
+    const allowedTargetRoles: StaffRole[] = ['senior_accountant', 'reviewer', 'admin'];
     let targetRoles: StaffRole[] = ['admin'];
-    if (['pending', 'requested', 'pending_review', 'revision_requested'].includes(status)) {
+    if (targetRole && allowedTargetRoles.includes(targetRole)) {
+        targetRoles = [targetRole as StaffRole];
+    } else if (['pending', 'requested', 'pending_review', 'revision_requested'].includes(status)) {
         targetRoles = ['senior_accountant'];
     } else if (status === 'pending_reviewer') {
         targetRoles = ['reviewer'];
@@ -139,19 +142,23 @@ export const sendOperationReminder = onCall({ cors: true }, async (request) => {
     const subjectName = docData.memberName || docData.userName || docData.title || docData.description || '';
     const humanSummary = [amt, subjectName ? `for ${subjectName}` : ''].filter(Boolean).join(' ');
     const targetUrl = `${cfg.actionUrl}${cfg.actionUrl.includes('?') ? '&' : '?'}highlight=${encodeURIComponent(String(entityId))}`;
+    const trimmedMessage = typeof customMessage === 'string' ? customMessage.trim() : '';
 
     await notifyRoles(db, targetRoles, {
         title: `Approval Reminder: ${cfg.label}`,
-        message: `${senderName} has sent you a reminder on the ${cfg.label}${humanSummary ? ` (${humanSummary})` : ''}. Please review/approve the request.`,
+        message: `${senderName} has sent you a reminder on the ${cfg.label}${humanSummary ? ` (${humanSummary})` : ''}. Please review/approve the request.${trimmedMessage ? ` Note: "${trimmedMessage}"` : ''}`,
         type: 'system',
         severity: 'warning',
         actionUrl: targetUrl,
-        metadata: { entityType, entityId, remindedBy: request.auth.uid },
+        metadata: { entityType, entityId, remindedBy: request.auth.uid, repeatDaily: Boolean(repeatDaily) },
     });
 
     await docRef.update({
         lastRemindedAt: admin.firestore.FieldValue.serverTimestamp(),
         lastRemindedBy: request.auth.uid,
+        reminderRepeatDaily: Boolean(repeatDaily),
+        reminderTargetRole: targetRole && allowedTargetRoles.includes(targetRole) ? targetRole : null,
+        reminderCustomMessage: trimmedMessage || null,
     });
 
     await db.collection('audit_logs').add({

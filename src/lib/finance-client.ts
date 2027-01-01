@@ -1657,6 +1657,9 @@ export type ReminderEntityType =
 export async function sendOperationReminderAction(data: {
   entityType: ReminderEntityType;
   entityId: string;
+  targetRole?: 'senior_accountant' | 'reviewer' | 'admin';
+  customMessage?: string;
+  repeatDaily?: boolean;
 }) {
   const functions = getFinanceFunctions();
   const fn = httpsCallable(functions, 'sendOperationReminder');

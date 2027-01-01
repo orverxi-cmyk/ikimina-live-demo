@@ -11,6 +11,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import { sendOperationReminderAction, type ReminderEntityType } from '@/lib/finance-client';
 
@@ -20,9 +23,14 @@ interface SendReminderButtonProps {
   className?: string;
 }
 
+type ApproverTarget = 'auto' | 'senior_accountant' | 'reviewer' | 'admin';
+
 export function SendReminderButton({ entityType, entityId, className }: SendReminderButtonProps) {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
+  const [target, setTarget] = useState<ApproverTarget>('auto');
+  const [customMessage, setCustomMessage] = useState('');
+  const [repeatDaily, setRepeatDaily] = useState(false);
   const { toast } = useToast();
 
   const handleOpen = (e: React.MouseEvent) => {
@@ -33,12 +41,23 @@ export function SendReminderButton({ entityType, entityId, className }: SendRemi
   const handleRemind = async () => {
     setSending(true);
     try {
-      await sendOperationReminderAction({ entityType, entityId });
+      await sendOperationReminderAction({
+        entityType,
+        entityId,
+        targetRole: target === 'auto' ? undefined : target,
+        customMessage: customMessage.trim() || undefined,
+        repeatDaily,
+      });
       toast({
         title: 'Reminder Sent',
-        description: 'The next approver has been notified.',
+        description: repeatDaily
+          ? 'The selected approver has been notified and will receive daily reminders until approved.'
+          : 'The selected approver has been notified.',
       });
       setOpen(false);
+      setCustomMessage('');
+      setRepeatDaily(false);
+      setTarget('auto');
     } catch (err: any) {
       toast({
         variant: 'destructive',
@@ -73,9 +92,63 @@ export function SendReminderButton({ entityType, entityId, className }: SendRemi
               Send Approval Reminder
             </DialogTitle>
             <DialogDescription>
-              This will notify the next reviewer or approver in the queue to review this {entityType}.
+              Choose who to remind, add an optional note, and decide whether to repeat daily until approved.
             </DialogDescription>
           </DialogHeader>
+
+          <div className="space-y-4 py-2">
+            <div className="space-y-2">
+              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Select Approver
+              </Label>
+              <div className="grid gap-2">
+                {[
+                  { value: 'auto', label: 'Next in queue (Auto)' },
+                  { value: 'senior_accountant', label: 'Senior Accountant' },
+                  { value: 'reviewer', label: 'Compliance Reviewer' },
+                  { value: 'admin', label: 'Administrator' },
+                ].map((opt) => (
+                  <label
+                    key={opt.value}
+                    className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2 text-sm cursor-pointer hover:bg-muted/50"
+                  >
+                    <input
+                      type="radio"
+                      name={`reminder-target-${entityId}`}
+                      value={opt.value}
+                      checked={target === opt.value}
+                      onChange={() => setTarget(opt.value as ApproverTarget)}
+                      className="h-4 w-4 accent-amber-600"
+                    />
+                    <span className="font-medium">{opt.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor={`reminder-msg-${entityId}`} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Custom Message (Optional)
+              </Label>
+              <Textarea
+                id={`reminder-msg-${entityId}`}
+                placeholder="Add a short note for the approver..."
+                value={customMessage}
+                onChange={(e) => setCustomMessage(e.target.value)}
+                rows={3}
+                className="resize-none rounded-xl"
+              />
+            </div>
+
+            <label className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm cursor-pointer hover:bg-muted/50">
+              <Checkbox
+                checked={repeatDaily}
+                onCheckedChange={(checked) => setRepeatDaily(Boolean(checked))}
+              />
+              <span className="font-medium">Repeat reminder daily until approval is done</span>
+            </label>
+          </div>
+
           <DialogFooter className="gap-2 sm:gap-0">
             <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={sending}>
               Cancel
